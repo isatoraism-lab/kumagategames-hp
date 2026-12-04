@@ -26,7 +26,7 @@
       const img=el('img');img.src=image;img.alt=String(d.alt??d.title??'ゲームのロゴ');img.decoding='async';
       art.append(img);
       const state=Object.prototype.hasOwnProperty.call(labels,d.status)?d.status:'planning';
-      card.append(art,el('span','status status--'+state,labels[state]),el('strong','game-title',d.title??''));
+      card.append(art,el('span','status status--'+state,typeof d.label==='string'&&d.label.trim()?d.label.trim():labels[state]),el('strong','game-title',d.title??''));
     }
     return card;
   });
